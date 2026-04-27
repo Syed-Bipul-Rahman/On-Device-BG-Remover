@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D0D0F"
+    android:fitsSystemWindows="true">
+
+    <!-- Top App Bar -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        app:elevation="0dp"
+        app:liftOnScroll="true">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:paddingHorizontal="8dp"
+            android:background="@android:color/transparent"
+            app:title="BG Remover"
+            app:titleTextAppearance="@style/ToolbarTitleStyle"
+            app:titleTextColor="#FFFFFF"
+            app:subtitleTextColor="#8A8A9A"
+            app:subtitle="AI-powered background removal"
+            app:navigationIcon="@null" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Main Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="32dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp">
+
+            <!-- ── ORIGINAL IMAGE CARD (tap to pick) ── -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardOriginal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#1A1A20"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#2A2A35"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Card Header Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:background="@drawable/dot_accent_blue"
+                            android:layout_marginEnd="10dp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Original"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:letterSpacing="0.05"
+                            android:textStyle="bold" />
+
+                        <!-- Tap hint — shown when no image picked yet -->
+                        <TextView
+                            android:id="@+id/tvPickHint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tap to pick"
+                            android:textColor="#5A5A7A"
+                            android:textSize="12sp"
+                            android:drawableStart="@android:drawable/ic_menu_gallery"
+                            android:drawablePadding="4dp"
+                            android:gravity="center_vertical" />
+
+                        <!-- Size chip — shown after image is picked -->
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipOriginalStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:text="—"
+                            android:textSize="11sp"
+                            android:textColor="#CCCCDD"
+                            android:visibility="gone"
+                            app:chipBackgroundColor="#26262E"
+                            app:chipStrokeColor="#33333D"
+                            app:chipStrokeWidth="1dp"
+                            app:chipMinHeight="32dp"
+                            app:chipStartPadding="10dp"
+                            app:chipEndPadding="10dp"
+                            style="@style/Widget.MaterialComponents.Chip.Filter" />
+                    </LinearLayout>
+
+                    <!-- Image container -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="260dp"
+                        android:background="@drawable/bg_image_placeholder">
+
+                        <ImageView
+                            android:id="@+id/ivOriginal"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerInside"
+                            android:padding="8dp"
+                            android:contentDescription="Original image" />
+
+                        <!-- Empty state -->
+                        <LinearLayout
+                            android:id="@+id/emptyOriginal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:orientation="vertical"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:src="@android:drawable/ic_menu_gallery"
+                                android:alpha="0.25"
+                                android:contentDescription="Gallery icon" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tap anywhere to pick an image"
+                                android:textColor="#404050"
+                                android:textSize="13sp"
+                                android:layout_marginTop="10dp" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Divider / processing indicator -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="64dp"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginVertical="4dp">
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressBar"
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    app:indicatorColor="#6C63FF"
+                    app:trackColor="#2A2A35"
+                    app:trackCornerRadius="4dp" />
+
+                <LinearLayout
+                    android:id="@+id/layoutArrow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <View
+                        android:layout_width="1.5dp"
+                        android:layout_height="16dp"
+                        android:background="#2E2E3D" />
+
+                    <View
+                        android:layout_width="10dp"
+                        android:layout_height="10dp"
+                        android:background="@drawable/arrow_down_accent"
+                        android:layout_marginTop="-1dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvProcessingLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Processing…"
+                    android:textColor="#6C63FF"
+                    android:textSize="12sp"
+                    android:letterSpacing="0.06"
+                    android:visibility="gone"
+                    android:layout_marginTop="6dp" />
+            </LinearLayout>
+
+            <!-- ── RESULT IMAGE CARD (tap to fullscreen + save) ── -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="#1A1A20"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#2A2A35"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Card Header Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:background="@drawable/dot_accent_purple"
+                            android:layout_marginEnd="10dp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Result"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:letterSpacing="0.05"
+                            android:textStyle="bold" />
+
+                        <!-- Download icon left of chip — visible only when result is ready -->
+                        <ImageView
+                            android:id="@+id/ivDownloadIcon"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_download"
+                            android:visibility="gone"
+                            android:layout_marginEnd="8dp"
+                            android:alpha="0.7"
+                            android:contentDescription="Download ready" />
+
+                        <com.google.android.material.chip.Chip
+                            android:id="@+id/chipResultStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="32dp"
+                            android:text="Awaiting"
+                            android:textSize="11sp"
+                            android:textColor="#8A8A9A"
+                            app:chipBackgroundColor="#26262E"
+                            app:chipStrokeColor="#33333D"
+                            app:chipStrokeWidth="1dp"
+                            app:chipMinHeight="32dp"
+                            app:chipStartPadding="10dp"
+                            app:chipEndPadding="10dp"
+                            style="@style/Widget.MaterialComponents.Chip.Filter" />
+                    </LinearLayout>
+
+                    <!-- Checkerboard / result image -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="260dp"
+                        android:background="@drawable/bg_checkerboard">
+
+                        <ImageView
+                            android:id="@+id/ivResult"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerInside"
+                            android:padding="8dp"
+                            android:contentDescription="Result image with background removed" />
+
+                        <!-- Empty state -->
+                        <LinearLayout
+                            android:id="@+id/emptyResult"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:orientation="vertical"
+                            android:gravity="center">
+
+                            <ImageView
+                                android:layout_width="52dp"
+                                android:layout_height="52dp"
+                                android:src="@android:drawable/ic_menu_crop"
+                                android:alpha="0.2"
+                                android:contentDescription="Result placeholder" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Result will appear here"
+                                android:textColor="#3A3A50"
+                                android:textSize="13sp"
+                                android:layout_marginTop="10dp" />
+                        </LinearLayout>
+
+                        <!-- "Tap to view & save" pill hint — bottom center, only when ready -->
+                        <LinearLayout
+                            android:id="@+id/tapToViewHint"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="bottom|center_horizontal"
+                            android:layout_marginBottom="12dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:background="@drawable/bg_hint_pill"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:layout_width="14dp"
+                                android:layout_height="14dp"
+                                android:src="@android:drawable/ic_menu_zoom"
+                                android:alpha="0.8"
+                                android:contentDescription="View fullscreen" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Tap to view &amp; save"
+                                android:textColor="#CCCCDD"
+                                android:textSize="11sp"
+                                android:layout_marginStart="5dp" />
+                        </LinearLayout>
+
+                    </FrameLayout>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Footer caption -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Powered by ML Kit Subject Segmentation • On-Device"
+                android:textColor="#2E2E45"
+                android:textSize="11sp"
+                android:gravity="center"
+                android:layout_marginTop="24dp"
+                android:letterSpacing="0.03" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ── FULLSCREEN OVERLAY ── -->
+    <FrameLayout
+        android:id="@+id/fullscreenOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F2000000"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true">
+
+        <ImageView
+            android:id="@+id/ivFullscreen"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="fitCenter"
+            android:padding="24dp"
+            android:contentDescription="Fullscreen result" />
+
+        <!-- Close hint top center -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="52dp"
+            android:text="Tap to close"
+            android:textColor="#55FFFFFF"
+            android:textSize="12sp"
+            android:letterSpacing="0.04" />
+
+        <!-- Download FAB bottom right -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabDownload"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="32dp"
+            android:src="@drawable/ic_download"
+            android:contentDescription="Save to gallery"
+            app:backgroundTint="#6C63FF"
+            app:tint="#FFFFFF"
+            app:fabSize="normal"
+            app:elevation="8dp" />
+
+    </FrameLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

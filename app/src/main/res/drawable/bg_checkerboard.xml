@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Checkerboard pattern to visually indicate transparency in the result image.
+  Since XML drawables can't do a real checkerboard natively, we layer two
+  gradient tiles rotated 90° to approximate the pattern. For a true
+  checkerboard, generate a BitmapDrawable programmatically in MainActivity.
+  This XML gives a subtle dark grid as a placeholder look.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Base dark fill -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#111119" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+    <!-- Subtle grid overlay using a very faint stroke gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="45"
+                android:startColor="#1A1A25"
+                android:centerColor="#0D0D15"
+                android:endColor="#1A1A25" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+
+</layer-list>
